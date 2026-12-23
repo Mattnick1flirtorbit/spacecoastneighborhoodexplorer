@@ -1,168 +1,870 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Space Coast Neighborhood Explorer | MaxxCity Realty LLC</title>
-<meta name="description" content="A factual guide to Space Coast communities in Brevard County, Florida — Melbourne, Palm Bay, Viera, Satellite Beach, Indialantic, and Cocoa Beach — from MaxxCity Realty LLC.">
-<link rel="canonical" href="https://spacecoastneighborhoodexplorer.com/">
-<meta property="og:type" content="website">
-<meta property="og:site_name" content="Space Coast Neighborhood Explorer">
-<meta property="og:title" content="Space Coast Neighborhood Explorer">
-<meta property="og:description" content="Explore Space Coast communities before you search listings: where each community sits, how it is reached, and what is there — Melbourne, Palm Bay, Viera, Satellite Beach, Indialantic, and Cocoa Beach.">
-<meta property="og:url" content="https://spacecoastneighborhoodexplorer.com/">
-<meta name="twitter:card" content="summary">
-<link rel="stylesheet" href="style.css">
-</head>
-<body>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light dark">
+<link rel="icon" href="data:,">
+<title>Space Coast Neighborhood Explorer — a MaxxCity Realty LLC site</title>
+<meta name="description" content="Space Coast Neighborhood Explorer, a MaxxCity Realty LLC site: Melbourne, Palm Bay, Viera, Satellite Beach, Merritt Island and Titusville, with current MaxxCity Realty listings.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Libre+Franklin:ital,wght@0,400;0,600;0,800;0,900;1,800&family=IBM+Plex+Mono:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --blue:#006BBA; --sky:#35A6DC; --navy:#06283D; --deep:#041826;
+  --sun:#FFB454; --coral:#FF7A59;
+  --bg:#F2F7FA; --ink:#0A2A3F; --muted:#44657A; --card:#FFFFFF;
+  --line:rgba(6,40,61,.14); --glass:rgba(255,255,255,.90); --glassline:rgba(255,255,255,.85);
+  --shadow:0 24px 60px rgba(4,24,38,.18);
+}
+@media (prefers-color-scheme:dark){
+  :root{ --bg:#041826; --ink:#EAF4FA; --muted:#A9C6D8; --card:#0A2E47;
+    --line:rgba(234,244,250,.16); --glass:rgba(10,46,71,.94); --glassline:rgba(234,244,250,.35);
+    --shadow:0 24px 60px rgba(0,0,0,.45); }
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+@media (prefers-reduced-motion:reduce){ html{scroll-behavior:auto} }
+body{margin:0;background:var(--bg);color:var(--ink);
+  font-family:"Libre Franklin",system-ui,-apple-system,"Segoe UI",sans-serif;
+  font-size:17px;line-height:1.55;-webkit-font-smoothing:antialiased;
+  padding-bottom:max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px));}
+img{max-width:100%;height:auto;display:block}
+a{color:var(--blue)}
+@media (prefers-color-scheme:dark){ a{color:var(--sky)} }
+:focus-visible{outline:3px solid var(--sun);outline-offset:2px;border-radius:6px;box-shadow:0 0 0 6px var(--navy)}
+.mono{font-family:"IBM Plex Mono",ui-monospace,monospace}
+.vh{position:absolute;width:1px;height:1px;margin:-1px;padding:0;overflow:hidden;clip:rect(0 0 0 0);clip-path:inset(50%);white-space:nowrap;border:0}
+/* official logo art, composited flat on white so colours stay true */
+.logo-chip{background:#fff;border-radius:14px;padding:6px 10px;display:inline-flex;align-items:center;justify-content:center;flex:0 0 auto;box-shadow:0 8px 22px rgba(4,24,38,.28)}
+.logo-chip img{object-fit:contain;width:auto;height:auto}
+.skip{position:absolute;width:1px;height:1px;margin:-1px;padding:0;overflow:hidden;clip:rect(0 0 0 0);clip-path:inset(50%);white-space:nowrap;border:0}
+.skip:focus{position:fixed;left:12px;top:12px;width:auto;height:auto;margin:0;padding:12px 18px;overflow:visible;clip:auto;clip-path:none;background:var(--navy);color:#fff;z-index:99;border-radius:12px;font-weight:800}
 
-<header class="site-header">
-  <div class="header-inner">
-    <a class="bhc-brand" href="index.html"><span class="bhc-logoplate"><img src="maxxcity-logo-full.jpg" alt="MaxxCity Realty&reg; logo"></span><span class="bhc-brokerage"><span class="bhc-bname">MaxxCity Realty&reg;</span><span class="bhc-blic">MaxxCity Realty LLC · Licensed Florida Real Estate Brokerage</span></span></a>
-    <nav class="main-nav">
-      <a href="index.html">Home</a>
-      <a href="guide.html">Community Guide</a>
-      <a class="bhc-phone" href="tel:+13214685992">Call (321) 468-5992</a>
-      <a class="nav-cta" href="https://www.maxxcityhomes.com">Search Listings</a>
-    </nav>
-  </div>
+/* ---------- liquid-glass menu ---------- */
+.menu{position:fixed;inset:10px 10px auto 10px;z-index:50;display:flex;align-items:center;gap:14px;
+  padding:10px 12px 10px 18px;border-radius:22px;color:#fff;
+  background:linear-gradient(120deg,rgba(6,40,61,.88),rgba(6,40,61,.80) 55%,rgba(0,90,156,.86));
+  -webkit-backdrop-filter:blur(18px) saturate(160%);backdrop-filter:blur(18px) saturate(160%);
+  border:1px solid rgba(255,255,255,.35);
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.45),0 18px 40px rgba(4,24,38,.35);}
+.menu .brand{font-weight:900;letter-spacing:-.02em;line-height:1.05;font-size:15px;color:#fff;text-decoration:none;display:flex;align-items:center;gap:12px;min-height:48px}
+.menu .logo-chip img{height:34px}
+.menu .brand-text{display:block}
+.menu .brand small{display:block;font-family:"IBM Plex Mono",monospace;font-weight:400;font-size:10px;letter-spacing:.14em;text-transform:uppercase;opacity:.85}
+.menu nav{margin-left:auto;display:flex;gap:2px;align-items:center}
+.menu nav a{color:#fff;text-decoration:none;font-weight:600;font-size:14px;padding:10px 12px;border-radius:14px;min-height:44px;display:inline-flex;align-items:center}
+.menu nav a:hover{background:rgba(255,255,255,.16)}
+.menu .call{background:#fff;color:var(--navy)!important;font-weight:800}
+.call-short{display:none}
+.proto-pill{font-family:"IBM Plex Mono",monospace;font-size:10px;letter-spacing:.12em;text-transform:uppercase;
+  border:1px solid rgba(255,255,255,.6);border-radius:999px;padding:5px 9px;white-space:nowrap}
+@media (max-width:900px){
+  .menu{flex-wrap:wrap;padding:10px 12px;row-gap:6px}
+  .menu nav{order:4;width:100%;margin-left:0;justify-content:space-between}
+  .menu nav a{font-size:13.5px;padding:10px 8px}
+  .menu .brand{font-size:13.5px;gap:9px}
+  .menu .logo-chip{padding:5px 8px}
+  .menu .logo-chip img{height:25px}
+  .menu .proto-pill{display:none}
+  .menu .brand small{white-space:nowrap;font-size:9px}
+  .menu .call{white-space:nowrap;font-size:13px}
+  .proto-pill{font-size:9px;padding:5px 7px;margin-left:auto}
+  .call-full{display:none}
+  .call-short{display:inline}
+}
+
+/* ---------- sunrise-scroll hero ---------- */
+.hero-track{height:230vh;position:relative;background:var(--deep)}
+.hero{position:sticky;top:0;height:100svh;min-height:560px;overflow:hidden;color:#fff}
+.hero img.bg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center 56%;
+  transform:scale(1.06);will-change:filter,transform}
+.hero .shade{position:absolute;inset:0;background:linear-gradient(180deg,rgba(4,24,38,.58),rgba(4,24,38,.22) 34%,rgba(4,24,38,.38) 55%,rgba(4,24,38,.90));}
+.hero .night{position:absolute;inset:0;background:linear-gradient(180deg,#020D18 0%,#041E33 55%,#06283D 100%);opacity:0}
+.hero .stars{position:absolute;inset:0;opacity:0;background-image:
+  radial-gradient(1.5px 1.5px at 12% 18%,#fff 50%,transparent 51%),
+  radial-gradient(1px 1px at 28% 9%,#fff 50%,transparent 51%),
+  radial-gradient(2px 2px at 44% 22%,#fff 50%,transparent 51%),
+  radial-gradient(1px 1px at 61% 12%,#fff 50%,transparent 51%),
+  radial-gradient(1.5px 1.5px at 74% 26%,#fff 50%,transparent 51%),
+  radial-gradient(1px 1px at 86% 14%,#fff 50%,transparent 51%),
+  radial-gradient(1.5px 1.5px at 93% 32%,#fff 50%,transparent 51%),
+  radial-gradient(1px 1px at 6% 34%,#fff 50%,transparent 51%),
+  radial-gradient(1px 1px at 53% 6%,#fff 50%,transparent 51%),
+  radial-gradient(1.5px 1.5px at 36% 30%,#fff 50%,transparent 51%);}
+.hero .sunorb{position:absolute;left:64.5%;top:47%;width:92px;height:92px;margin:-46px;border-radius:50%;
+  background:radial-gradient(circle,#FFE3B3 0%,var(--sun) 45%,rgba(255,122,89,.0) 72%);mix-blend-mode:screen;pointer-events:none}
+.hero-inner{position:relative;z-index:3;height:100%;display:flex;flex-direction:column;justify-content:flex-end;
+  padding:110px clamp(18px,5vw,64px) clamp(26px,6vh,56px)}
+.hero .kicker{font-family:"IBM Plex Mono",monospace;font-size:12px;letter-spacing:.22em;text-transform:uppercase;
+  display:flex;align-items:center;gap:12px;margin:0 0 14px}
+.hero .kicker::before{content:"";width:44px;height:2px;background:var(--sun)}
+.hero h1{margin:0;font-weight:900;letter-spacing:-.035em;line-height:.88;text-transform:uppercase;
+  font-size:clamp(48px,12vw,148px);text-shadow:0 10px 44px rgba(4,24,38,.55)}
+.hero h1 .l2{display:block;margin-left:clamp(28px,9vw,150px);color:#fff}
+.hero h1 .l3{display:block;font-size:.42em;letter-spacing:-.01em;text-transform:none;font-style:italic;font-weight:800;color:var(--sun);margin-top:14px}
+.hero-row{display:flex;flex-wrap:wrap;gap:20px;align-items:flex-end;justify-content:space-between;margin-top:26px}
+.hero p.lede{max-width:520px;margin:0;font-size:clamp(16px,2.4vw,20px);font-weight:600;text-shadow:0 2px 16px rgba(4,24,38,.6)}
+.hero-ctas{display:flex;gap:12px;flex-wrap:wrap}
+.btn{display:inline-flex;align-items:center;gap:8px;min-height:52px;padding:13px 22px;border-radius:999px;
+  font-weight:800;font-size:16px;text-decoration:none;border:1px solid transparent;cursor:pointer;font-family:inherit}
+.btn-solid{background:var(--blue);color:#fff;box-shadow:0 14px 34px rgba(0,107,186,.45)}
+.btn-solid:hover{background:#005A9C}
+.btn-glass{color:#fff;background:linear-gradient(120deg,rgba(4,24,38,.55),rgba(4,24,38,.42));
+  -webkit-backdrop-filter:blur(14px) saturate(160%);backdrop-filter:blur(14px) saturate(160%);
+  border-color:rgba(255,255,255,.75);box-shadow:inset 0 1px 0 rgba(255,255,255,.5)}
+.hero .scrollcue{position:absolute;right:clamp(14px,4vw,44px);top:50%;transform:rotate(90deg) translateX(-50%);transform-origin:right center;
+  font-family:"IBM Plex Mono",monospace;font-size:11px;letter-spacing:.3em;text-transform:uppercase;opacity:.9;white-space:nowrap}
+.hero .phase{position:absolute;right:clamp(18px,5vw,64px);top:104px;z-index:3;
+  font-family:"IBM Plex Mono",monospace;font-size:11px;letter-spacing:.2em;text-transform:uppercase;
+  padding:8px 13px;border-radius:999px;color:#fff;
+  background:rgba(4,24,38,.80);border:1px solid rgba(255,255,255,.45);
+  -webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px)}
+@media (max-width:900px){ .hero .phase{display:none} }
+@media (max-width:640px){ .hero .scrollcue{display:none} }
+@media (max-width:700px){ .hero img.bg{object-position:66% 56%} .hero .sunorb{display:none} }
+@media (prefers-reduced-motion:reduce){
+  .hero-track{height:auto}
+  .hero{position:relative;height:auto;min-height:92svh}
+}
+
+.broker-bar{margin-top:22px;display:flex;gap:18px;align-items:center;color:#fff;
+  background:rgba(4,24,38,.88);border:1px solid rgba(255,255,255,.40);border-radius:22px;
+  padding:14px 18px;-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px)}
+.broker-bar .logo-chip{padding:8px 12px;border-radius:16px}
+.broker-bar .logo-chip img{width:128px}
+.broker-bar .bb-title{margin:0 0 4px;font-size:17px;font-weight:900;letter-spacing:-.01em}
+.broker-bar .bb-line{margin:0;font-size:14px;line-height:1.55;color:#EAF4FA}
+.broker-bar a{color:#fff;font-weight:700;text-underline-offset:3px}
+.broker-bar .eh-inline{display:inline-flex;align-items:center;gap:7px;font-weight:800;color:#fff;white-space:nowrap}
+@media (max-width:700px){
+  .hero-track{height:auto}
+  .hero{position:relative;height:auto;min-height:100svh}
+  .hero-inner{padding-top:148px}
+  .hero h1{font-size:clamp(42px,13vw,64px)}
+  .hero p.lede{font-size:15.5px;line-height:1.5}
+  .broker-bar{flex-direction:column;align-items:flex-start;gap:12px;padding:14px 16px;margin-top:16px}
+  .broker-bar .logo-chip{padding:7px 12px}
+  .broker-bar .logo-chip img{width:190px}
+  .broker-bar .bb-title{font-size:15px}
+  .broker-bar .bb-line{font-size:13px}
+}
+
+/* ---------- Cartoon Broker Bruce (existing brand art, used as-is) ---------- */
+.hero{--bruce-w:min(clamp(165px,22vw,272px),32svh)}
+.hero-bruce{margin:18px 4px -8px auto;width:148px;position:relative;z-index:2;pointer-events:none}
+.hero-bruce,.cta-bruce,.f-bruce{background:transparent;border:0;box-shadow:none}
+.hero-bruce img,.cta-bruce img,.f-bruce img{width:100%;height:auto;
+  background:transparent;border:0;box-shadow:none;
+  filter:drop-shadow(0 18px 26px rgba(4,24,38,.45))}
+.broker-bar{position:relative;z-index:3}
+@media (min-width:701px){
+  /* reserve a lane on the right so Bruce never covers headline, lede or brokerage bar */
+  .hero-inner{padding-right:calc(clamp(18px,5vw,64px) + var(--bruce-w) + 34px)}
+  .hero-bruce{position:absolute;margin:0;width:var(--bruce-w);z-index:4;
+    right:clamp(14px,3.5vw,52px);bottom:clamp(16px,4vh,42px)}
+  .hero .scrollcue{right:calc(var(--bruce-w) + clamp(34px,4.5vw,72px))}
+}
+.cta-grid{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:clamp(20px,4vw,48px);align-items:end}
+.cta-bruce{margin:0;width:clamp(168px,20vw,224px);pointer-events:none}
+@media (max-width:760px){
+  .cta-grid{grid-template-columns:minmax(0,1fr)}
+  .cta-bruce{width:148px;justify-self:center;margin-top:6px}
+}
+.f-bruce{margin:0;width:112px;flex:0 0 auto;align-self:flex-end;pointer-events:none}
+@media (max-width:700px){ .f-bruce{width:96px} }
+
+/* ---------- place marquee ---------- */
+.marquee{background:var(--navy);color:#fff;overflow:hidden;padding:14px 0;border-block:1px solid rgba(255,255,255,.12)}
+.marquee .track{display:flex;gap:0;width:max-content;animation:slide 36s linear infinite;
+  font-weight:900;text-transform:uppercase;letter-spacing:.04em;font-size:15px;white-space:nowrap}
+.marquee span{padding:0 18px}
+.marquee b{color:var(--sky);font-weight:900}
+@keyframes slide{to{transform:translateX(-50%)}}
+@media (prefers-reduced-motion:reduce){ .marquee .track{animation:none} }
+
+/* ---------- sections ---------- */
+section{padding:clamp(56px,9vw,110px) clamp(18px,5vw,64px)}
+.wrap{max-width:1240px;margin:0 auto}
+.sec-head{display:flex;flex-wrap:wrap;align-items:flex-end;gap:18px;justify-content:space-between;margin-bottom:34px}
+.sec-head h2{margin:0;font-size:clamp(38px,7vw,76px);font-weight:900;letter-spacing:-.03em;line-height:.95;text-transform:uppercase}
+.sec-head h2 em{font-style:italic;text-transform:none;color:var(--blue)}
+@media (prefers-color-scheme:dark){ .sec-head h2 em{color:var(--sky)} }
+.sec-head p{max-width:440px;margin:0;color:var(--muted);font-weight:600}
+.eyebrow{font-family:"IBM Plex Mono",monospace;font-size:11px;letter-spacing:.24em;text-transform:uppercase;color:var(--blue);margin:0 0 12px}
+@media (prefers-color-scheme:dark){ .eyebrow{color:var(--sky)} }
+
+/* filter chips */
+.chips{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:28px}
+.chip{min-height:46px;padding:10px 20px;border-radius:999px;border:1.5px solid var(--line);
+  background:var(--glass);-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px);
+  color:var(--ink);font:inherit;font-weight:800;font-size:15px;cursor:pointer}
+.chip[aria-pressed="true"]{background:var(--blue);border-color:var(--blue);color:#fff;text-decoration:underline;text-underline-offset:4px}
+.chip[aria-pressed="true"]::before{content:"\2713  "}
+
+/* ---------- liquid-glass neighborhood cards ---------- */
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(340px,100%),1fr));gap:26px}
+.card{border-radius:28px;overflow:hidden;background:var(--card);box-shadow:var(--shadow);
+  border:1px solid var(--line);display:flex;flex-direction:column}
+.card[hidden]{display:none}
+.card .ph{position:relative;aspect-ratio:16/10;overflow:hidden}
+.card .ph img{width:100%;height:100%;object-fit:cover}
+.card .tag{position:absolute;top:14px;left:14px;color:#fff;font-family:"IBM Plex Mono",monospace;
+  font-size:10.5px;letter-spacing:.16em;text-transform:uppercase;padding:7px 12px;border-radius:999px;
+  background:rgba(4,24,38,.80);
+  -webkit-backdrop-filter:blur(12px) saturate(160%);backdrop-filter:blur(12px) saturate(160%);
+  border:1px solid rgba(255,255,255,.55);box-shadow:inset 0 1px 0 rgba(255,255,255,.35)}
+.card .body{position:relative;margin:-34px 14px 14px;padding:20px 20px 18px;border-radius:22px;flex:1;
+  display:flex;flex-direction:column;
+  background:var(--glass);-webkit-backdrop-filter:blur(18px) saturate(170%);backdrop-filter:blur(18px) saturate(170%);
+  border:1px solid var(--glassline);box-shadow:inset 0 1px 0 rgba(255,255,255,.5),0 16px 36px rgba(4,24,38,.16)}
+.card h3{margin:0 0 6px;font-size:30px;font-weight:900;letter-spacing:-.02em;line-height:1.02}
+.card .where{font-family:"IBM Plex Mono",monospace;font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--blue);margin:0 0 10px}
+@media (prefers-color-scheme:dark){ .card .where{color:var(--sky)} }
+.card p{margin:0 0 12px;color:var(--ink)}
+.card ul{margin:0 0 14px;padding:0;list-style:none;display:grid;gap:7px;font-size:15px}
+.card ul li{display:flex;gap:10px}
+.card ul li::before{content:"";flex:0 0 auto;width:8px;height:8px;border-radius:50%;background:var(--sky);margin-top:8px}
+.card details{margin-top:auto;border-top:1px solid var(--line);padding-top:12px}
+.card summary{cursor:pointer;font-weight:800;color:var(--blue);min-height:44px;display:flex;align-items:center}
+@media (prefers-color-scheme:dark){ .card summary{color:var(--sky)} }
+.card details p{font-size:15px;color:var(--muted);margin:6px 0 2px}
+
+/* ---------- ripple + photo-trail stage ---------- */
+.stage-sec{background:linear-gradient(180deg,var(--navy),var(--deep));color:#fff}
+.stage-sec .sec-head p{color:#B9D6E8}
+.stage-sec .eyebrow{color:var(--sky)}
+.stage{position:relative;height:min(68vh,560px);min-height:400px;border-radius:32px;overflow:hidden;
+  background:
+    radial-gradient(120% 90% at 78% 8%,rgba(255,180,84,.34),transparent 52%),
+    radial-gradient(90% 80% at 12% 88%,rgba(53,166,220,.4),transparent 55%),
+    linear-gradient(165deg,#0B4A73 0%,#006BBA 42%,#06283D 100%);
+  border:1px solid rgba(255,255,255,.22);box-shadow:var(--shadow);touch-action:pan-y;cursor:crosshair}
+.stage::before{content:"";position:absolute;inset:0;z-index:1;pointer-events:none;background:linear-gradient(180deg,rgba(4,24,38,.55),transparent 42%),linear-gradient(0deg,rgba(4,24,38,.45),transparent 34%)}
+.stage .hint{position:absolute;left:50%;transform:translateX(-50%);bottom:16px;width:max-content;max-width:calc(100% - 24px);text-align:center;z-index:5;pointer-events:none;background:rgba(4,24,38,.78);border:1px solid rgba(255,255,255,.4);border-radius:999px;padding:9px 16px;
+  font-family:"IBM Plex Mono",monospace;font-size:11.5px;letter-spacing:.2em;text-transform:uppercase;
+  color:#fff}
+.stage .stage-title{position:absolute;top:22px;left:24px;z-index:5;pointer-events:none;
+  font-weight:900;text-transform:uppercase;letter-spacing:-.02em;line-height:.95;font-size:clamp(26px,5vw,44px);
+  text-shadow:0 6px 28px rgba(4,24,38,.55)}
+.stage .stage-title em{display:block;font-style:italic;text-transform:none;color:var(--sun);font-size:.62em}
+.ripple{position:absolute;border:2px solid rgba(255,255,255,.75);border-radius:50%;pointer-events:none;
+  transform:translate(-50%,-50%);animation:rip 1.5s ease-out forwards;z-index:2}
+.ripple.r2{animation-delay:.14s;border-color:rgba(53,166,220,.8)}
+.ripple.r3{animation-delay:.28s;border-color:rgba(255,180,84,.7)}
+@keyframes rip{from{width:8px;height:8px;opacity:.95}to{width:190px;height:190px;opacity:0}}
+.trail-tile{position:absolute;width:96px;height:72px;border-radius:14px;overflow:hidden;pointer-events:none;z-index:3;
+  transform:translate(-50%,-50%) rotate(var(--rot,0deg));border:2px solid rgba(255,255,255,.85);
+  box-shadow:0 16px 34px rgba(4,24,38,.45);animation:tile 2.6s ease-out forwards}
+.trail-tile img{width:100%;height:100%;object-fit:cover}
+.trail-tile figcaption{position:absolute;left:0;right:0;bottom:0;font-family:"IBM Plex Mono",monospace;
+  font-size:8.5px;letter-spacing:.12em;text-transform:uppercase;color:#fff;padding:10px 7px 4px;
+  background:linear-gradient(transparent,rgba(4,24,38,.78))}
+@keyframes tile{0%{opacity:0;scale:.6}12%{opacity:1;scale:1}72%{opacity:1}100%{opacity:0;translate:0 -26px}}
+@media (prefers-reduced-motion:reduce){ .ripple,.trail-tile{animation-duration:.01s} }
+.stage-controls{display:flex;gap:12px;flex-wrap:wrap;margin-top:20px;align-items:center}
+.stage-controls .note{color:#D8EAF4;font-size:14.5px;font-weight:600}
+.stage-controls button[disabled]{opacity:.75;cursor:not-allowed}
+
+/* ---------- listings ---------- */
+.listings{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(340px,100%),1fr));gap:26px}
+.listing{border-radius:28px;padding:28px;background:var(--card);border:1px solid var(--line);
+  box-shadow:var(--shadow);display:flex;flex-direction:column;position:relative;overflow:hidden}
+.listing::before{content:"";position:absolute;inset:0 0 auto 0;height:8px;
+  background:linear-gradient(90deg,var(--blue),var(--sky),var(--sun))}
+.listing .status{font-family:"IBM Plex Mono",monospace;font-size:11px;letter-spacing:.2em;text-transform:uppercase;color:var(--blue);margin:6px 0 10px}
+@media (prefers-color-scheme:dark){ .listing .status{color:var(--sky)} }
+.listing .price{font-size:clamp(36px,6vw,50px);font-weight:900;letter-spacing:-.03em;line-height:1;margin:0}
+.listing h3{font-size:23px;font-weight:800;margin:12px 0 8px;line-height:1.2}
+.listing p{margin:0 0 14px;color:var(--muted)}
+.listing .lic{margin-top:auto;border-top:1px solid var(--line);padding-top:14px;font-size:12.5px;color:var(--muted);line-height:1.6}
+.listing .actions{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:16px}
+.listing .actions .btn{min-height:48px;padding:11px 20px;font-size:15px}
+.btn-outline{background:transparent;color:var(--blue);border-color:var(--blue)}
+@media (prefers-color-scheme:dark){ .btn-outline{color:var(--sky);border-color:var(--sky)} }
+
+.listed-by{display:flex;gap:22px;align-items:center;flex-wrap:wrap;background:#fff;color:var(--navy);
+  border:1px solid var(--line);border-radius:24px;padding:18px 24px;margin-bottom:26px;box-shadow:var(--shadow)}
+.listed-by img{width:min(320px,72vw);height:auto;object-fit:contain}
+.listed-by p{margin:0;font-size:15px;line-height:1.6;color:#26485E}
+.listed-by strong{display:block;font-size:19px;color:var(--navy);letter-spacing:-.01em}
+.listing .logo-chip{position:absolute;top:18px;right:18px;padding:5px;border-radius:12px;border:1px solid var(--line);box-shadow:none}
+.listing .logo-chip img{height:46px;width:46px}
+.listing .status{padding-right:66px}
+
+/* ---------- MaxxListing CTA ---------- */
+.cta{border-radius:36px;padding:clamp(34px,6vw,64px);color:#fff;position:relative;overflow:hidden;
+  background:radial-gradient(90% 130% at 88% 0%,rgba(255,180,84,.32),transparent 55%),
+             linear-gradient(130deg,#005A9C,var(--navy) 75%);box-shadow:var(--shadow)}
+.cta .logo-chip{padding:10px 16px;border-radius:18px;margin-bottom:24px}
+.cta .logo-chip img{width:215px}
+.cta h2{margin:0 0 14px;font-size:clamp(36px,7vw,72px);font-weight:900;letter-spacing:-.03em;line-height:.95;text-transform:uppercase}
+.cta h2 em{font-style:italic;text-transform:none;color:var(--sun)}
+.cta p{max-width:620px;font-size:18px;font-weight:600;margin:0 0 26px;color:#FFFFFF}
+.cta .big-price{display:flex;align-items:baseline;gap:14px;flex-wrap:wrap;margin-bottom:28px}
+.cta .big-price b{font-size:clamp(52px,10vw,96px);font-weight:900;letter-spacing:-.04em;line-height:.9}
+.cta .big-price span{font-family:"IBM Plex Mono",monospace;font-size:12px;letter-spacing:.18em;text-transform:uppercase}
+.cta .fine{font-size:14px;color:#EAF4FA;margin:22px 0 0;max-width:680px}
+
+/* ---------- footer ---------- */
+footer{background:var(--deep);color:#D8EAF4;padding:56px clamp(18px,5vw,64px) 64px}
+footer .wrap{display:grid;gap:26px}
+footer .f-brand{font-size:clamp(26px,5vw,40px);font-weight:900;letter-spacing:-.02em;color:#fff;line-height:1.05;margin:0}
+footer .f-brand em{font-style:italic;color:var(--sky)}
+footer p{margin:0;max-width:760px}
+footer .lic{font-size:15px;line-height:1.75;border-top:1px solid rgba(255,255,255,.16);padding-top:22px}
+footer .f-top{display:flex;gap:30px;flex-wrap:wrap;align-items:center}
+footer .f-logo{background:#fff;border-radius:24px;padding:18px 22px;box-shadow:var(--shadow)}
+footer .f-logo img{width:min(260px,70vw);height:auto;object-fit:contain}
+footer .f-intro{display:grid;gap:16px;max-width:620px}
+footer address{font-style:normal}
+footer .f-links{display:flex;gap:8px 22px;flex-wrap:wrap}
+footer .f-links a{display:inline-flex;align-items:center;min-height:44px;text-underline-offset:4px}
+footer .a11y{border-top:1px solid rgba(255,255,255,.16);padding-top:22px;display:grid;gap:10px}
+footer .a11y h2{margin:0;font-size:21px;font-weight:900;color:#fff;letter-spacing:-.01em}
+footer .a11y p{font-size:15px;line-height:1.65}
+footer .a11y a{text-underline-offset:4px}
+footer .credits{border-top:1px solid rgba(255,255,255,.16);padding-top:22px;display:grid;gap:10px}
+footer .credits h2{margin:0;font-size:21px;font-weight:900;color:#fff;letter-spacing:-.01em}
+footer .credits p{font-size:15px;line-height:1.65}
+footer .credits a{text-underline-offset:4px}
+footer a{color:#fff;font-weight:700}
+.eh{display:inline-flex;align-items:center;gap:10px;font-weight:800;color:#fff}
+.eh svg{flex:0 0 auto}
+.proto-note{display:inline-block;font-family:"IBM Plex Mono",monospace;font-size:11px;letter-spacing:.16em;
+  text-transform:uppercase;border:1px solid rgba(255,255,255,.4);border-radius:999px;padding:7px 13px;color:#fff}
+</style>
+</head>
+<body id="top">
+<a class="skip" href="#main">Skip to main content</a>
+
+<header class="menu">
+  <a class="brand" href="#top" aria-label="Space Coast Neighborhood Explorer, a MaxxCity Realty LLC site — back to top">
+    <span class="logo-chip"><img src="assets/maxxcity-wordmark-hires.png" alt="MaxxCity Realty" width="3232" height="799"></span>
+    <span class="brand-text">Space Coast<small>Neighborhood Explorer</small></span>
+  </a>
+  <span class="proto-pill">Preview</span>
+  <nav aria-label="Primary">
+    <a href="#areas">Areas</a>
+    <a href="#stage">Play</a>
+    <a href="#listings">Listings</a>
+    <a href="#sell">Sell</a>
+    <a href="guide.html">Guide</a>
+    <a class="call" href="tel:+13214685992" aria-label="Call (321) 468-5992"><span class="call-full">Call (321) 468-5992</span><span class="call-short">Call Bruce</span></a>
+  </nav>
 </header>
 
-<section class="bhc">
-  <div class="bhc-wrap">
-    <div class="bhc-grid">
-      <div>
-        <h1 class="bhc-h1" style="font-size:82px">Explore the Space Coast, <span class="bhc-a">Community by Community</span></h1>
-        <p class="bhc-lede">Florida&rsquo;s Space Coast runs along the Atlantic in Brevard County — mainland cities on the Indian River Lagoon, a master-planned community inland, and towns strung along a barrier island. This explorer is a factual starting point for buyers: where each community sits, how it is reached, and what is physically there, before the listing search begins.</p>
-        <div class="bhc-actions">
-          <a class="bhc-btn" href="guide.html">Read the Community Guide</a>
-          <a class="bhc-link2" href="https://www.maxxcityhomes.com">Search Live Listings</a>
+<main id="main" tabindex="-1">
+<!-- ============ SUNRISE-SCROLL HERO ============
+     Hero photo credit record: "Atlantic Sunrise" by Gregory Urbano.
+     Long-exposure sunrise over the Atlantic Ocean at the pier on Cocoa Beach, Florida; taken 18 May 2017.
+     Source: https://commons.wikimedia.org/wiki/File:Atlantic_Sunrise_(25757902868).jpg
+     Original: https://www.flickr.com/photos/photano_/25757902868/
+     License: CC BY 2.0 — https://creativecommons.org/licenses/by/2.0
+     Changes: resized/compressed for web (2560x1440) and cropped by page layout. -->
+<div class="hero-track" id="heroTrack">
+  <div class="hero">
+    <img class="bg" id="heroImg" src="assets/hero.jpg" width="2560" height="1440" fetchpriority="high"
+      alt="Long-exposure sunrise over the Atlantic Ocean at Cocoa Beach Pier, with the pier and its thatched-roof pavilion silhouetted and the rising sun reflecting on calm water and wet sand">
+    <div class="night" id="heroNight" aria-hidden="true"></div>
+    <div class="stars" id="heroStars" aria-hidden="true"></div>
+    <div class="shade" aria-hidden="true"></div>
+    <div class="sunorb" id="sunOrb" aria-hidden="true"></div>
+    <p class="phase" id="phaseLabel" aria-hidden="true">Sunrise · Cocoa Beach Pier</p>
+    <p class="scrollcue" aria-hidden="true">Scroll — sunrise over the Atlantic</p>
+    <div class="hero-inner" id="heroInner">
+      <p class="kicker">Florida's Space Coast · Brevard County</p>
+      <h1>The Space<span class="l2">Coast,</span><span class="l3">street by street.</span></h1>
+      <div class="hero-row">
+        <p class="lede">Six places, three waters — the Atlantic, the Indian River Lagoon and the Banana River — and the neighborhoods that live between them. Keep scrolling: sunrise breaks over the Atlantic and the coast wakes up in morning light.</p>
+        <div class="hero-ctas">
+          <a class="btn btn-solid" href="#areas">Explore the areas</a>
+          <a class="btn btn-glass" href="#listings">See current listings</a>
         </div>
-        <p class="bhc-fine">SpaceCoastNeighborhoodExplorer.com is a MaxxCity Realty LLC site.<br>MaxxCity Realty LLC · 2825 Business Center Blvd, Unit D6, Melbourne, FL 32940 · (321) 468-5992<br>Equal Housing Opportunity.</p>
       </div>
-      <div class="bhc-stack">
-        <div class="bhc-block bhc-deep"><div class="bhc-n">Mainland</div><div class="bhc-bt">Melbourne · Palm Bay · Viera</div><div class="bhc-bd">Melbourne and Palm Bay sit on the western shore of the Indian River Lagoon; Viera is a master-planned community inland in central Brevard, west of I-95.</div></div>
-        <div class="bhc-block bhc-sky"><div class="bhc-n">Barrier Island</div><div class="bhc-bt">Satellite Beach · Indialantic · Cocoa Beach</div><div class="bhc-bd">Towns strung along the barrier island — the Atlantic Ocean on the east side, the Banana River on the west.</div></div>
-        <div class="bhc-card bhc-wide"><div class="bhc-bt">How to use this explorer</div><div class="bhc-bd">1 — Read the guide: location, access, named public facilities, and housing types for each community.<br>2 — Search the listings: every guide section links to current listings on MaxxCityHomes.<br>3 — Walk the street: a REALTOR&reg; from MaxxCity Realty LLC can walk it with you.</div></div>
+      <figure class="hero-bruce">
+        <img src="assets/cartoon-broker-bruce-sold-twohands.webp" alt="Cartoon Broker Bruce holding a MaxxCity Realty SOLD sign" width="640" height="1354">
+      </figure>
+      <div class="broker-bar">
+        <span class="logo-chip"><picture><source media="(max-width:700px)" srcset="assets/maxxcity-wordmark-hires.png"><img src="assets/maxxcity-logo-stacked.jpg" alt="MaxxCity Realty" width="1290" height="1134"></picture></span>
+        <div>
+          <p class="bb-title">Space Coast Neighborhood Explorer — a MaxxCity Realty LLC site</p>
+          <p class="bb-line">MaxxCity Realty LLC · Bruce Malyon · FL Lic # BK3466371 · Lic. CQ1072284<br>
+          2825 Business Center Blvd, Unit D6, Melbourne, FL 32940 · <a href="tel:+13214685992">(321) 468-5992</a> · <a href="mailto:contact@maxxcityrealty.com">contact@maxxcityrealty.com</a> · <span class="eh-inline"><svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 3 2 12h3v9h14v-9h3L12 3z" fill="none" stroke="#fff" stroke-width="1.8"/><rect x="8" y="13" width="8" height="2" fill="#fff"/><rect x="8" y="16.6" width="8" height="2" fill="#fff"/></svg> Equal Housing Opportunity</span></p>
+        </div>
       </div>
+    </div>
+  </div>
+</div>
+
+<div class="marquee" aria-hidden="true">
+  <div class="track" id="marqueeTrack">
+    <span>Melbourne <b>·</b></span><span>Palm Bay <b>·</b></span><span>Viera <b>·</b></span>
+    <span>Satellite Beach <b>·</b></span><span>Merritt Island <b>·</b></span><span>Titusville <b>·</b></span>
+    <span>Atlantic Ocean <b>·</b></span><span>Indian River Lagoon <b>·</b></span><span>Banana River <b>·</b></span>
+  </div>
+</div>
+
+<!-- ============ NEIGHBORHOODS ============ -->
+<section id="areas" aria-labelledby="areas-h">
+  <div class="wrap">
+    <div class="sec-head">
+      <div>
+        <p class="eyebrow">01 — Pick your water</p>
+        <h2 id="areas-h">Six ways to<br>live <em>coastal</em></h2>
+      </div>
+      <p>Every area below sits on a different edge of the same coast. Filter by the water you want outside your door, then open a card for the roads and landmarks that define it.</p>
+    </div>
+
+    <div class="chips" role="group" aria-label="Filter areas by water">
+      <button class="chip" type="button" data-filter="all" aria-pressed="true">All six areas</button>
+      <button class="chip" type="button" data-filter="ocean" aria-pressed="false">Atlantic Ocean</button>
+      <button class="chip" type="button" data-filter="river" aria-pressed="false">River &amp; lagoon</button>
+      <button class="chip" type="button" data-filter="inland" aria-pressed="false">Inland &amp; lakes</button>
+    </div>
+    <p class="mono" id="filterStatus" role="status" style="font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:var(--muted);margin:0 0 18px">Showing all six areas</p>
+
+    <div class="cards" id="cards">
+      <article class="card" data-water="river">
+        <div class="ph">
+          <img src="assets/melbourne.jpg" alt="The two spans of the Melbourne causeway crossing the blue water of the Indian River Lagoon" loading="lazy">
+          <span class="tag">Indian River Lagoon</span>
+        </div>
+        <div class="body">
+          <p class="where">South-central Brevard · Mainland</p>
+          <h3>Melbourne</h3>
+          <p>A mainland city on the west shore of the Indian River Lagoon, with a historic downtown on New Haven Avenue and the Eau Gallie Arts District to the north.</p>
+          <ul>
+            <li>Melbourne Causeway and Eau Gallie Causeway cross to the beachside</li>
+            <li>Melbourne Orlando International Airport (MLB) in the city</li>
+            <li>Crane Creek and the Eau Gallie River meet the lagoon here</li>
+          </ul>
+          <details>
+            <summary>Roads &amp; landmarks</summary>
+            <p>US-1 runs along the lagoon shore, US-192 heads west from downtown, and I-95 passes the city's west side. Florida Institute of Technology is located in Melbourne.</p>
+          </details>
+        </div>
+      </article>
+
+      <article class="card" data-water="inland river">
+        <div class="ph">
+          <img src="assets/palmbay.jpg" alt="Turkey Creek winding through dense green subtropical vegetation in Palm Bay" loading="lazy">
+          <span class="tag">Turkey Creek</span>
+        </div>
+        <div class="body">
+          <p class="where">Southern Brevard · Mainland</p>
+          <h3>Palm Bay</h3>
+          <p>Brevard County's largest city by land area, stretching from the Indian River Lagoon west past I-95, with Turkey Creek Sanctuary and its boardwalk near the river.</p>
+          <ul>
+            <li>Turkey Creek Sanctuary: boardwalk and nature trails on the creek</li>
+            <li>Port Malabar Boulevard and Palm Bay Road run east–west</li>
+            <li>St. Johns Heritage Parkway links the west side to I-95</li>
+          </ul>
+          <details>
+            <summary>Roads &amp; landmarks</summary>
+            <p>The city borders Melbourne to the north and West Melbourne to the northwest. The compound area in the southwest is a large platted section of mostly undeveloped lots.</p>
+          </details>
+        </div>
+      </article>
+
+      <article class="card" data-water="inland">
+        <div class="ph">
+          <img src="assets/viera.jpg" alt="Aerial view of a waterfront residential community with lakes in Viera, Florida" loading="lazy">
+          <span class="tag">Master-planned · Lakes</span>
+        </div>
+        <div class="body">
+          <p class="where">Central Brevard · West of I-95</p>
+          <h3>Viera</h3>
+          <p>A master-planned community built around lakes and wetlands west of I-95, and home to the Brevard County Government Center.</p>
+          <ul>
+            <li>Brevard Zoo is located in the Viera area</li>
+            <li>The Avenue Viera is the community's open-air retail center</li>
+            <li>Viera Wetlands (Ritch Grissom Memorial Wetlands) for birding</li>
+          </ul>
+          <details>
+            <summary>Roads &amp; landmarks</summary>
+            <p>Wickham Road and Stadium Parkway serve the community, with I-95 exits at Wickham Road and Viera Boulevard. USSSA Space Coast Complex hosts youth sports tournaments here.</p>
+          </details>
+        </div>
+      </article>
+
+      <article class="card" data-water="ocean river">
+        <div class="ph">
+          <img src="assets/satellite.jpg" alt="Wide sandy beach and gentle Atlantic waves under a blue sky in Satellite Beach" loading="lazy">
+          <span class="tag">Atlantic Ocean</span>
+        </div>
+        <div class="body">
+          <p class="where">Barrier island · Beachside</p>
+          <h3>Satellite Beach</h3>
+          <p>A barrier-island city between the Atlantic Ocean and the Banana River, named for the space program up the coast, with public beach accesses along A1A.</p>
+          <ul>
+            <li>Pelican Beach Park and Hightower Beach Park on the ocean</li>
+            <li>Samsons Island Nature Park on the Banana River side</li>
+            <li>Pineda Causeway connects west to the mainland</li>
+          </ul>
+          <details>
+            <summary>Roads &amp; landmarks</summary>
+            <p>State Road A1A is the main north–south route, running toward Cocoa Beach to the north and Indialantic to the south. Patrick Space Force Base sits just north of the city.</p>
+          </details>
+        </div>
+      </article>
+
+      <article class="card" data-water="river ocean">
+        <div class="ph">
+          <img src="assets/merritt.jpg" alt="A roseate spoonbill and wading birds in a marsh at Merritt Island National Wildlife Refuge" loading="lazy">
+          <span class="tag">Two rivers</span>
+        </div>
+        <div class="body">
+          <p class="where">Between the rivers · Island</p>
+          <h3>Merritt Island</h3>
+          <p>An island community between the Indian River and the Banana River. The island's north end is shared by Kennedy Space Center and the Merritt Island National Wildlife Refuge.</p>
+          <ul>
+            <li>Merritt Island National Wildlife Refuge and Canaveral National Seashore</li>
+            <li>State Road 528 (Beachline) and SR-520 cross the island east–west</li>
+            <li>Courtenay Parkway runs the length of the island</li>
+          </ul>
+          <details>
+            <summary>Roads &amp; landmarks</summary>
+            <p>Black Point Wildlife Drive in the refuge is a well-known birding route. Port Canaveral and Cocoa Beach are across the Banana River to the east.</p>
+          </details>
+        </div>
+      </article>
+
+      <article class="card" data-water="river">
+        <div class="ph">
+          <img src="assets/titusville.jpg" alt="Aerial view across the Indian River from Titusville toward NASA's Kennedy Space Center and the Atlantic Ocean" loading="lazy">
+          <span class="tag">Launch views</span>
+        </div>
+        <div class="body">
+          <p class="where">North Brevard · Mainland</p>
+          <h3>Titusville</h3>
+          <p>A mainland city on the west shore of the Indian River, directly across the water from Kennedy Space Center, with a historic downtown on Washington Avenue.</p>
+          <ul>
+            <li>Space View Park on the riverfront, built for watching launches</li>
+            <li>American Space Museum in downtown Titusville</li>
+            <li>Max Brewer Bridge (SR-406) crosses toward the refuge and Playalinda Beach</li>
+          </ul>
+          <details>
+            <summary>Roads &amp; landmarks</summary>
+            <p>US-1 follows the river through the city, and I-95 passes to the west. The Enchanted Forest Sanctuary is a county nature preserve on the city's south side.</p>
+          </details>
+        </div>
+      </article>
     </div>
   </div>
 </section>
 
-<main>
-
-  <section>
-    <h2>Start with the map, not the listings</h2>
-    <p>Most home searches open with a list of houses. That list is easier to read when the geography comes first. On the Space Coast, a few miles can separate a mainland street along the lagoon from an oceanfront condominium, and the route between them runs over a causeway. Knowing which side of the river a home sits on — and which bridge connects it to the rest of the county — is basic information, and it is the kind of information this guide is built to give.</p>
-    <p>The Space Coast's geography is set by two lagoons. The Indian River Lagoon runs along the mainland's edge, and the Banana River separates Merritt Island from the barrier island where the beach communities stand. Five causeways cross these waters in and around the six communities covered here — US 192, SR 518, SR 404, SR 520, and SR 528 — so almost every trip between a mainland address and a beach address is a bridge trip, and the guide notes the relevant crossing for each community it covers.</p>
-    <p>The Space Coast Neighborhood Explorer is published by MaxxCity Realty LLC, a Space Coast and Treasure Coast brokerage firm. It covers six anchor communities in Brevard County: Melbourne, Palm Bay, and Viera on and near the mainland, and Satellite Beach, Indialantic, and Cocoa Beach on the barrier island. Each community has a section in the guide describing its location, its road and causeway access, its named public parks and beach facilities, and the types of housing found there — stated as facts, without rankings or character judgments.</p>
-    <p>This guide is a starting point — the facts here are general information; your REALTOR&reg; at MaxxCity Realty LLC can walk a specific street with you.</p>
-  </section>
-
-  <section class="band">
-    <h2>Six anchor communities</h2>
-    <div class="grid">
-      <div class="card">
-        <span class="step">Mainland</span>
-        <h3>Melbourne</h3>
-        <p>A mainland city on the western shore of the Indian River Lagoon. It includes Historic Downtown Melbourne and the Eau Gallie Arts District, and two causeways run east from it to the barrier island.</p>
-        <p><a href="guide.html#melbourne">Melbourne in the guide &rarr;</a></p>
+<!-- ============ RIPPLE + PHOTO-TRAIL STAGE ============ -->
+<section class="stage-sec" id="stage" aria-labelledby="stage-h">
+  <div class="wrap">
+    <div class="sec-head">
+      <div>
+        <p class="eyebrow">02 — The lagoon, in your hands</p>
+        <h2 id="stage-h">Drag the<br><em>water</em></h2>
       </div>
-      <div class="card">
-        <span class="step">Mainland</span>
-        <h3>Palm Bay</h3>
-        <p>A mainland city in southern Brevard County, laid out across a wide platted grid west of the Indian River. Turkey Creek and the Turkey Creek Sanctuary run through its northern side, and I-95 crosses its western edge.</p>
-        <p><a href="guide.html#palm-bay">Palm Bay in the guide &rarr;</a></p>
-      </div>
-      <div class="card">
-        <span class="step">Mainland</span>
-        <h3>Viera</h3>
-        <p>A master-planned community in central Brevard, west of I-95, developed in phases since the 1990s. It is built around named villages and includes The Avenue Viera shopping center and Duran Golf Club.</p>
-        <p><a href="guide.html#viera">Viera in the guide &rarr;</a></p>
-      </div>
-      <div class="card">
-        <span class="step">Barrier Island</span>
-        <h3>Satellite Beach</h3>
-        <p>A city on the barrier island, with the Banana River on its west side and the Atlantic Ocean on its east. Highway A1A runs through it, and its city beach parks include Pelican Beach Park and Hightower Beach Park.</p>
-        <p><a href="guide.html#satellite-beach">Satellite Beach in the guide &rarr;</a></p>
-      </div>
-      <div class="card">
-        <span class="step">Barrier Island</span>
-        <h3>Indialantic</h3>
-        <p>A town on the barrier island at the eastern end of the Melbourne Causeway (US 192). James H. Nance Park sits on its oceanfront, and the shops and restaurants of Fifth Avenue stand at the causeway's end.</p>
-        <p><a href="guide.html#indialantic">Indialantic in the guide &rarr;</a></p>
-      </div>
-      <div class="card">
-        <span class="step">Barrier Island</span>
-        <h3>Cocoa Beach</h3>
-        <p>A barrier-island city south of Cape Canaveral, reached by the SR 520 and SR 528 causeways. It is known for the Cocoa Beach Pier and Ron Jon Surf Shop, with canals cut into its Banana River side.</p>
-        <p><a href="guide.html#cocoa-beach">Cocoa Beach in the guide &rarr;</a></p>
-      </div>
-    </div>
-  </section>
-
-  <section>
-    <h2>How the Explorer works with MaxxCityHomes</h2>
-    <p>This site explains places; MaxxCityHomes is where the live inventory is. The two are designed to be used in sequence:</p>
-    <div class="grid">
-      <div class="card">
-        <span class="step">Step 1</span>
-        <h3>Read the guide</h3>
-        <p>Start with the community sections. Each one covers location, access, named public facilities, and housing types, in that order, for all six anchor communities.</p>
-      </div>
-      <div class="card">
-        <span class="step">Step 2</span>
-        <h3>Search the listings</h3>
-        <p>Every guide section ends with a link to current listings for that community on MaxxCityHomes, the listing site maintained by MaxxCity Realty LLC, where searches can be narrowed by price, size, and property type.</p>
-      </div>
-      <div class="card">
-        <span class="step">Step 3</span>
-        <h3>Walk the street</h3>
-        <p>When a street or a specific property is the question, a REALTOR&reg; from MaxxCity Realty LLC can walk it with you and answer for that address rather than the area in general. Call (321) 468-5992.</p>
-      </div>
-    </div>
-    <p><a href="guide.html">Go to the community guide &rarr;</a></p>
-  </section>
-
-  <section>
-    <h2>Frequently asked questions</h2>
-
-    <div class="faq-item">
-      <h3>Which communities does this guide cover?</h3>
-      <p>Six anchor communities in Brevard County: Melbourne, Palm Bay, Viera, Satellite Beach, Indialantic, and Cocoa Beach. MaxxCity Realty LLC also serves the wider Space Coast and Treasure Coast; the guide starts with these six because they cover the county's mainland, its planned community, and its barrier island.</p>
+      <p>Move your finger or cursor across the stage. The surface ripples where you touch it, and the six areas trail behind you like postcards on the current.</p>
     </div>
 
-    <div class="faq-item">
-      <h3>Are the home listings on this site?</h3>
-      <p>No. This site carries community information only. Current listings, with prices and photographs, are on MaxxCityHomes, and each section of the guide links to the listing search for its community so the two stay one click apart.</p>
+    <div class="stage" id="pond" aria-hidden="true">
+      <p class="stage-title">Indian River<em>lagoon at first light</em></p>
+      <p class="hint">Drag or tap the water</p>
     </div>
 
-    <div class="faq-item">
-      <h3>Why does the guide avoid describing what an area is "like"?</h3>
-      <p>Because descriptions of character can steer buyers, and steering has no place in a housing guide. The guide reports facts that can be checked — a park's name, a causeway's route, the housing types present — and leaves judgments about an area to the person who will live there, ideally after seeing it in person.</p>
+    <div class="stage-controls">
+      <button class="btn btn-glass" type="button" id="rippleBtn" aria-describedby="rippleStatus">Make a ripple</button>
+      <button class="btn btn-glass" type="button" id="trailBtn" aria-pressed="true">Photo trail: on</button>
+      <span class="note">Keyboard friendly — the button drops a ripple and a postcard for you. The stage itself is decorative; no information lives only in the animation.</span>
+      <span class="vh" id="rippleStatus" role="status"></span>
     </div>
-
-    <div class="faq-item">
-      <h3>How current is the information here?</h3>
-      <p>The geographic and facility information describes the communities as they stand and is reviewed as facilities and roads change. Listing information changes daily, which is why listings live on MaxxCityHomes rather than on these pages.</p>
-    </div>
-  </section>
-
-  <div class="cta-band">
-    <h2>Ready to look at actual homes?</h2>
-    <p>The guide gives you the map; MaxxCityHomes gives you the inventory. Search current Space Coast listings there, or call MaxxCity Realty LLC at (321) 468-5992 to talk through a specific community or street.</p>
-    <a class="btn" href="https://www.maxxcityhomes.com">Search Listings at MaxxCityHomes</a>
   </div>
+</section>
 
+<!-- ============ LISTINGS ============ -->
+<section id="listings" aria-labelledby="listings-h">
+  <div class="wrap">
+    <div class="sec-head">
+      <div>
+        <p class="eyebrow">03 — On the market now</p>
+        <h2 id="listings-h">Current<br><em>listings</em></h2>
+      </div>
+      <p>Three active MaxxCity Realty listings, from a beachside property to a pond-front home and a condo. Call for details or a showing.</p>
+    </div>
+
+    <div class="listed-by">
+      <img src="assets/maxxcity-wordmark-hires.png" alt="MaxxCity Realty" width="3232" height="799" loading="lazy">
+      <p><strong>Listed by MaxxCity Realty LLC</strong>
+      Bruce Malyon · FL Lic # BK3466371 · Lic. CQ1072284 · 2825 Business Center Blvd, Unit D6, Melbourne, FL 32940 · (321) 468-5992 · Equal Housing Opportunity</p>
+    </div>
+
+    <div class="listings">
+      <article class="listing">
+        <span class="logo-chip"><img src="assets/maxxcity-logo-icon.jpg" alt="MaxxCity Realty" width="1290" height="1301" loading="lazy"></span>
+        <p class="status">Active listing</p>
+        <p class="price">$17,500,000</p>
+        <h3>211 Beachside</h3>
+        <p>Call Bruce for the full property package, features and showing arrangements.</p>
+        <div class="actions">
+          <a class="btn btn-solid" href="tel:+13214685992">Call (321) 468-5992</a>
+          <a class="btn btn-glass" href="https://www.bcpao.us" target="_blank" rel="noopener">Estimate your property taxes</a>
+        </div>
+        <p class="lic">MaxxCity Realty LLC · Bruce Malyon · FL Lic # BK3466371 · Lic. CQ1072284<br>Equal Housing Opportunity · (321) 468-5992<br>2825 Business Center Blvd, Unit D6, Melbourne, FL 32940</p>
+      </article>
+
+      <article class="listing">
+        <span class="logo-chip"><img src="assets/maxxcity-logo-icon.jpg" alt="MaxxCity Realty" width="1290" height="1301" loading="lazy"></span>
+        <p class="status">Active · Pond-front</p>
+        <p class="price">$398,500</p>
+        <h3>1330 Overlook</h3>
+        <p>Fronts a pond, with granite counters. Call Bruce for the full feature list and showing times.</p>
+        <div class="actions">
+          <a class="btn btn-solid" href="tel:+13214685992">Call (321) 468-5992</a>
+          <a class="btn btn-glass" href="https://www.bcpao.us" target="_blank" rel="noopener">Estimate your property taxes</a>
+        </div>
+        <p class="lic">MaxxCity Realty LLC · Bruce Malyon · FL Lic # BK3466371 · Lic. CQ1072284<br>Equal Housing Opportunity · (321) 468-5992<br>2825 Business Center Blvd, Unit D6, Melbourne, FL 32940</p>
+      </article>
+
+      <article class="listing">
+        <span class="logo-chip"><img src="assets/maxxcity-logo-icon.jpg" alt="MaxxCity Realty" width="1290" height="1301" loading="lazy"></span>
+        <p class="status">Active · Condo</p>
+        <p class="price">$499,000</p>
+        <h3>18 Marina Isles Blvd, Unit 205</h3>
+        <p>Turnkey condo, 1,276 sq ft (MLS). Call Bruce for the full feature list and showing times.</p>
+        <div class="actions">
+          <a class="btn btn-solid" href="tel:+13214685992">Call (321) 468-5992</a>
+          <a class="btn btn-glass" href="https://www.bcpao.us" target="_blank" rel="noopener">Estimate your property taxes</a>
+        </div>
+        <p class="lic">MaxxCity Realty LLC · Bruce Malyon · FL Lic # BK3466371 · Lic. CQ1072284<br>Equal Housing Opportunity · (321) 468-5992<br>2825 Business Center Blvd, Unit D6, Melbourne, FL 32940</p>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- ============ MAXXLISTING CTA ============ -->
+<section id="sell" aria-labelledby="sell-h" style="padding-top:0">
+  <div class="wrap">
+    <div class="cta">
+     <div class="cta-grid">
+      <div class="cta-copy">
+      <span class="logo-chip"><img src="assets/maxxcity-logo-full.jpg" alt="MaxxCity Realty" width="1290" height="918" loading="lazy"></span>
+      <p class="eyebrow" style="color:#FFD9A0">04 — Selling on the Space Coast?</p>
+      <h2 id="sell-h">List it the<br><em>MaxxListing</em> way</h2>
+      <div class="big-price"><span>Flat-fee listing<br>starting at</span><b>$450</b></div>
+      <p>For homes under $1M, MaxxListing flat-fee plans put your home on the MLS while you stay hands-on in the sale — no percentage commission on the listing side.</p>
+      <div class="hero-ctas">
+        <a class="btn btn-glass" href="tel:+13214685992">Call (321) 468-5992</a>
+        <a class="btn btn-glass" href="#areas">Back to the areas</a>
+      </div>
+      <p class="fine">MaxxListing flat-fee plans are for homes under $1M; plan details and what each tier includes are confirmed with Bruce before you list. MaxxCity Realty LLC · Bruce Malyon · FL Lic # BK3466371 · Lic. CQ1072284 · 2825 Business Center Blvd, Unit D6, Melbourne, FL 32940 · (321) 468-5992 · contact@maxxcityrealty.com · Equal Housing Opportunity</p>
+      </div>
+      <figure class="cta-bruce">
+        <img src="assets/cartoon-broker-bruce-thumbsup.webp" alt="Cartoon Broker Bruce giving a thumbs up" width="520" height="1033" loading="lazy">
+      </figure>
+     </div>
+    </div>
+  </div>
+</section>
 </main>
 
-<footer class="site-footer">
-  <div class="footer-inner">
-    <span>SpaceCoastNeighborhoodExplorer.com — a MaxxCity Realty LLC site. (321) 468-5992</span>
-    <span class="equal-housing">Equal Housing Opportunity</span>
-    <span><a href="index.html">Home</a> &nbsp;·&nbsp; <a href="guide.html">Community Guide</a> &nbsp;·&nbsp; <a href="https://www.maxxcityhomes.com">maxxcityhomes.com</a></span>
+<footer>
+  <div class="wrap">
+    <div class="f-top">
+      <div class="f-logo"><img src="assets/maxxcity-logo-stacked.jpg" alt="MaxxCity Realty" width="1290" height="1134" loading="lazy"></div>
+      <div class="f-intro">
+        <p class="f-brand">Space Coast<br><em>Neighborhood Explorer</em></p>
+        <p><span class="proto-note">Preview — spacecoastneighborhoodexplorer.com</span></p>
+        <p><strong style="color:#fff">Space Coast Neighborhood Explorer — a MaxxCity Realty LLC site.</strong>
+        Melbourne · Palm Bay · Viera · Satellite Beach · Merritt Island · Titusville. Neighborhood notes describe geography, roads and public landmarks; listing prices and status are as shown above and can change — call to confirm before relying on them.</p>
+      </div>
+      <figure class="f-bruce" aria-hidden="true">
+        <img src="assets/cartoon-broker-bruce-sold-twohands.webp" alt="" width="640" height="1354" loading="lazy">
+      </figure>
+    </div>
+    <div class="lic">
+      <p>
+        <span class="eh">
+          <svg width="26" height="26" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+            <path d="M12 3 2 12h3v9h14v-9h3L12 3z" fill="none" stroke="#fff" stroke-width="1.8"/>
+            <rect x="8" y="13" width="8" height="2" fill="#fff"/><rect x="8" y="16.6" width="8" height="2" fill="#fff"/>
+          </svg>
+          Equal Housing Opportunity
+        </span>
+      </p>
+      <address>
+        MaxxCity Realty LLC · Bruce Malyon · FL Lic # BK3466371 · Lic. CQ1072284<br>
+        2825 Business Center Blvd, Unit D6, Melbourne, FL 32940
+      </address>
+      <nav class="f-links" aria-label="Footer">
+        <a href="tel:+13214685992">(321) 468-5992</a>
+        <a href="mailto:contact@maxxcityrealty.com">contact@maxxcityrealty.com</a>
+        <a href="#areas">Areas</a>
+        <a href="#listings">Listings</a>
+        <a href="#sell">Sell with MaxxListing</a>
+        <a href="#accessibility">Accessibility</a>
+        <a href="#photo-credits">Photo credits</a>
+      </nav>
+    </div>
+    <div class="a11y" id="accessibility">
+      <h2>Accessibility</h2>
+      <p>MaxxCity Realty LLC aims for this site to meet the Web Content Accessibility Guidelines (WCAG) 2.2 AA: keyboard-operable controls, visible focus, text alternatives for images, sufficient colour contrast, and reduced-motion support. A full accessibility statement will be published with the live site.</p>
+      <p>If you have trouble using any part of this site, or need information in another format, contact us for accessibility help: <a href="mailto:contact@maxxcityrealty.com?subject=Accessibility%20help">contact@maxxcityrealty.com</a> or <a href="tel:+13214685992">(321) 468-5992</a>.</p>
+    </div>
+    <div class="credits" id="photo-credits">
+      <h2>Photo credits</h2>
+      <p>Hero photograph: <a href="https://commons.wikimedia.org/wiki/File:Atlantic_Sunrise_(25757902868).jpg">&ldquo;Atlantic Sunrise&rdquo;</a> — a long-exposure sunrise over the Atlantic Ocean at the pier on Cocoa Beach, Florida, taken 18 May 2017 by Gregory Urbano (original on <a href="https://www.flickr.com/photos/photano_/25757902868/">Flickr</a>), via Wikimedia Commons. Licensed under <a href="https://creativecommons.org/licenses/by/2.0">Creative Commons Attribution 2.0 (CC BY 2.0)</a>. Resized and compressed for the web and cropped by the page layout; no other changes.</p>
+    </div>
   </div>
 </footer>
 
+<script>
+(function(){
+  "use strict";
+  var reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+  /* duplicate marquee content for a seamless loop */
+  var track = document.getElementById("marqueeTrack");
+  if (track) track.innerHTML += track.innerHTML;
+
+  /* ---------- sunrise scroll: first light -> morning ---------- */
+  var heroTrack = document.getElementById("heroTrack");
+  var heroImg = document.getElementById("heroImg");
+  var night = document.getElementById("heroNight");
+  var stars = document.getElementById("heroStars");
+  var sun = document.getElementById("sunOrb");
+  var inner = document.getElementById("heroInner");
+  var phase = document.getElementById("phaseLabel");
+  var phases = [
+    [0.00, "Sunrise · Cocoa Beach Pier"],
+    [0.35, "Golden hour · sun over the Atlantic"],
+    [0.65, "Morning light · the coast wakes up"],
+    [0.88, "Daylight · Space Coast morning"]
+  ];
+  var ticking = false;
+  function clamp01(v){ return Math.max(0, Math.min(1, v)); }
+  function updateHero(){
+    ticking = false;
+    if (reduced || !heroTrack || window.innerWidth <= 700) return;
+    var rect = heroTrack.getBoundingClientRect();
+    var total = heroTrack.offsetHeight - window.innerHeight;
+    var p = total > 0 ? clamp01(-rect.top / total) : 0;
+    var bright = 0.92 + p * 0.20;
+    var sat = 1.08 - p * 0.08;
+    heroImg.style.filter = "brightness(" + bright.toFixed(3) + ") saturate(" + sat.toFixed(3) + ")";
+    heroImg.style.transform = "scale(" + (1.06 + p * 0.08).toFixed(3) + ")";
+    night.style.opacity = ((1 - p) * 0.22).toFixed(3);
+    stars.style.opacity = (clamp01(1 - p / 0.45) * 0.35).toFixed(3);
+    sun.style.top = (47 - p * 17) + "%";
+    sun.style.opacity = (1 - clamp01((p - 0.65) / 0.35) * 0.7).toFixed(3);
+    inner.style.transform = "translateY(" + (p * -46).toFixed(1) + "px)";
+    inner.style.opacity = (1 - clamp01((p - 0.82) / 0.18) * 0.85).toFixed(3);
+    var label = phases[0][1];
+    for (var i = 0; i < phases.length; i++) if (p >= phases[i][0]) label = phases[i][1];
+    if (phase.textContent !== label) phase.textContent = label;
+  }
+  function onScroll(){
+    if (!ticking){ ticking = true; window.requestAnimationFrame(updateHero); }
+  }
+  window.addEventListener("scroll", onScroll, { passive: true });
+  window.addEventListener("resize", onScroll);
+  updateHero();
+
+  /* ---------- neighborhood filter ---------- */
+  var chips = Array.prototype.slice.call(document.querySelectorAll(".chip"));
+  var cards = Array.prototype.slice.call(document.querySelectorAll("#cards .card"));
+  var status = document.getElementById("filterStatus");
+  var names = { all:"Showing all six areas", ocean:"Showing areas on the Atlantic Ocean",
+                river:"Showing areas on the rivers and lagoon", inland:"Showing inland and lake areas" };
+  chips.forEach(function(chip){
+    chip.addEventListener("click", function(){
+      var f = chip.getAttribute("data-filter");
+      chips.forEach(function(c){ c.setAttribute("aria-pressed", c === chip ? "true" : "false"); });
+      var shown = 0;
+      cards.forEach(function(card){
+        var waters = (card.getAttribute("data-water") || "").split(" ");
+        var show = f === "all" || waters.indexOf(f) !== -1;
+        card.hidden = !show;
+        if (show) shown++;
+      });
+      status.textContent = names[f] + " (" + shown + ")";
+    });
+  });
+
+  /* ---------- pond ripple + photo trail ---------- */
+  var pond = document.getElementById("pond");
+  var trailOn = !reduced;
+  var trailBtn = document.getElementById("trailBtn");
+  var places = [
+    ["assets/melbourne.jpg","Melbourne"],["assets/palmbay.jpg","Palm Bay"],
+    ["assets/viera.jpg","Viera"],["assets/satellite.jpg","Satellite Beach"],
+    ["assets/merritt.jpg","Merritt Island"],["assets/titusville.jpg","Titusville"]
+  ];
+  var idx = 0, lastX = -999, lastY = -999, lastT = 0;
+  function spawn(x, y, withTile){
+    if (reduced) return;
+    ["", " r2", " r3"].forEach(function(extra){
+      var r = document.createElement("span");
+      r.className = "ripple" + extra;
+      r.style.left = x + "px"; r.style.top = y + "px";
+      pond.appendChild(r);
+      window.setTimeout(function(){ r.remove(); }, 2100);
+    });
+    if (withTile && trailOn){
+      var place = places[idx % places.length]; idx++;
+      var fig = document.createElement("figure");
+      fig.className = "trail-tile";
+      fig.style.left = x + "px"; fig.style.top = y + "px";
+      fig.style.setProperty("--rot", (Math.random() * 14 - 7).toFixed(1) + "deg");
+      fig.style.margin = "0";
+      var im = document.createElement("img");
+      im.src = place[0]; im.alt = "";
+      var cap = document.createElement("figcaption");
+      cap.textContent = place[1];
+      fig.appendChild(im); fig.appendChild(cap);
+      pond.appendChild(fig);
+      window.setTimeout(function(){ fig.remove(); }, 2700);
+    }
+    /* keep the stage light on phones */
+    while (pond.children.length > 46) pond.removeChild(pond.children[2]);
+  }
+  function pondPos(e){
+    var rect = pond.getBoundingClientRect();
+    return { x: e.clientX - rect.left, y: e.clientY - rect.top };
+  }
+  pond.addEventListener("pointermove", function(e){
+    var pos = pondPos(e), now = Date.now();
+    var dx = pos.x - lastX, dy = pos.y - lastY;
+    if (now - lastT < 90 || dx * dx + dy * dy < 2600) return;
+    lastX = pos.x; lastY = pos.y; lastT = now;
+    spawn(pos.x, pos.y, true);
+  });
+  pond.addEventListener("pointerdown", function(e){
+    var pos = pondPos(e);
+    spawn(pos.x, pos.y, true);
+  });
+  var rippleStatus = document.getElementById("rippleStatus");
+  document.getElementById("rippleBtn").addEventListener("click", function(){
+    if (reduced){
+      rippleStatus.textContent = "Reduced motion is on, so the ripple and photo-trail animation is disabled.";
+      return;
+    }
+    var w = pond.clientWidth, h = pond.clientHeight;
+    spawn(w * (0.25 + Math.random() * 0.5), h * (0.3 + Math.random() * 0.45), true);
+    rippleStatus.textContent = "Ripple added to the lagoon stage" + (trailOn ? " with a neighborhood photo postcard." : ".");
+  });
+  function syncTrailBtn(){
+    if (reduced){
+      trailOn = false;
+      trailBtn.disabled = true;
+      trailBtn.textContent = "Photo trail: off (reduced motion)";
+      trailBtn.setAttribute("aria-pressed", "false");
+      return;
+    }
+    trailBtn.textContent = "Photo trail: " + (trailOn ? "on" : "off");
+    trailBtn.setAttribute("aria-pressed", trailOn ? "true" : "false");
+  }
+  trailBtn.addEventListener("click", function(){ trailOn = !trailOn; syncTrailBtn(); });
+  syncTrailBtn();
+})();
+</script>
 </body>
 </html>
